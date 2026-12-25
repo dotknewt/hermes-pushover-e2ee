@@ -18,9 +18,7 @@ and it never uses Pushover's emergency priority.
 **0.1.0 beta** | [Install](#install-in-a-profile) |
 [Set up encryption](#end-to-end-encryption) | [Known limits](#known-limits)
 
-This beta targets Hermes Agent 1.1.1 or newer and requires the Hermes Python
-SDK. It is distributed as an independent repository export. No catalog
-acceptance is claimed.
+This beta requires Hermes Agent 1.1.1 or newer with the Hermes Python SDK.
 
 ## Before you enable it
 
@@ -47,11 +45,8 @@ text. Set up `PUSHOVER_E2EE_KEY` before enabling the plugin.
 
 ## Install in a profile
 
-Use a clean checkout of
-[dotknewt/hermes-pushover-e2ee](https://github.com/dotknewt/hermes-pushover-e2ee)
-or an extracted source archive. Review it before enabling it. The repository
-name differs from the plugin name, `pushover`. Use only one adapter for the
-`pushover` target in a profile.
+Use `hermes-pushover-e2ee` to install from the catalog and `pushover` to
+enable the plugin. Use only one adapter for the `pushover` target per profile.
 
 Select the Hermes profile you intend to use before changing its plugins or
 credentials. Each profile has its own `config.yaml`, `.env` and plugin
@@ -87,17 +82,22 @@ profile, and do not commit either file.
    valid key, the plugin refuses to send. See
    [End-to-end encryption](#end-to-end-encryption).
 
-4. Install the beta from the Git repository at a reviewed commit:
+4. Choose one installation method. If your Hermes catalog lists
+   `hermes-pushover-e2ee`, install the commit pinned by the catalog:
 
-   Replace `FULL_COMMIT_SHA` with the full 40-character public commit SHA from
-   the release notes.
+   ```bash
+   hermes plugins install hermes-pushover-e2ee
+   ```
+
+   If the entry is unavailable or you want a specific release, install from
+   Git instead. Replace `FULL_COMMIT_SHA` with the 40-character commit SHA
+   from the [release notes](https://github.com/dotknewt/hermes-pushover-e2ee/releases).
 
    ```bash
    hermes plugins install https://github.com/dotknewt/hermes-pushover-e2ee --ref FULL_COMMIT_SHA
    ```
 
-   This is a direct Git install, not a catalog pin. Alternatively, link a
-   clean local checkout:
+   For development, you can link a clean local checkout instead:
 
    ```bash
    ln -s /path/to/hermes-pushover ~/.hermes/profiles/<profile-name>/plugins/pushover

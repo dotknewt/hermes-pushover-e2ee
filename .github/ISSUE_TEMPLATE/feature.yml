@@ -1,0 +1,45 @@
+name: Feature request
+description: Suggest an improvement to the Pushover plugin.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a security vulnerability, use the [private report form](https://github.com/dotknewt/hermes-pushover-e2ee/security/advisories/new)
+        only after the owner enables and verifies it. Never use a public issue
+        for vulnerability details. Do not include tokens, keys, credentials,
+        private messages, or logs here.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What problem would this feature solve? Use synthetic examples only.
+      placeholder: "When a synthetic event uses example-type, it is difficult to..."
+    validations:
+      required: true
+  - type: textarea
+    id: desired-outcome
+    attributes:
+      label: Desired outcome
+      description: What should the plugin do instead?
+      placeholder: "The plugin should provide a clear way to..."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Add constraints or a small synthetic example if it helps explain the request.
+      placeholder: "A synthetic configuration using example-value would make this useful because..."
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy confirmation
+      description: These confirmations are required before submitting.
+      options:
+        - label: I confirm that this report contains no credentials, private messages, logs, or vulnerability details.
+          required: true
+        - label: I used synthetic examples only.
+          required: true

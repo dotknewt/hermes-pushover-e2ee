@@ -1,0 +1,72 @@
+name: pushover
+label: Pushover
+kind: platform
+version: 0.1.0
+author: dotknewt
+description: Deliver concise Hermes notifications to Pushover.
+requires_hermes: ">=1.1.1"
+provides_tools: []
+provides_hooks:
+  - on_human_input_request
+  - on_human_input_resolved
+  - on_session_end
+  - post_llm_call
+  - pre_llm_call
+python_dependencies:
+  - "httpx>=0.27,<1"
+  - "cryptography>=42,<60"
+requires_env:
+  - name: PUSHOVER_APP_TOKEN
+    description: Pushover application token.
+    prompt: Pushover application token
+    password: true
+    url: "https://pushover.net/apps/build"
+  - name: PUSHOVER_USER_KEY
+    description: Pushover user key.
+    prompt: Pushover user key
+    password: true
+  - name: PUSHOVER_E2EE_KEY
+    description: Required 64-character hexadecimal encryption key.
+    prompt: Pushover end-to-end encryption key
+    password: true
+optional_env:
+  - name: PUSHOVER_DEVICE
+    description: Optional Pushover device name.
+    prompt: Pushover device
+    password: false
+  - name: PUSHOVER_SOUND
+    description: Optional Pushover notification sound.
+    prompt: Pushover sound
+    password: false
+  - name: PUSHOVER_PRIORITY
+    description: Optional notification priority from -2 through 1.
+    prompt: Pushover priority
+    password: false
+  - name: PUSHOVER_INPUT_PRIORITY
+    description: Optional priority for human input notifications.
+    prompt: Pushover input priority
+    password: false
+  - name: PUSHOVER_HOME_CHANNEL
+    description: Default Pushover user key for notifications and cron.
+    prompt: Pushover home channel
+    password: true
+  - name: PUSHOVER_NOTIFY
+    description: "Notification kinds to send: input, turn, or none."
+    prompt: Pushover notification kinds
+    password: false
+  - name: PUSHOVER_NOTIFY_PLATFORMS
+    description: Comma-separated platforms eligible for notifications.
+    prompt: Pushover notification platforms
+    password: false
+  - name: PUSHOVER_INPUT_DELAY_SECONDS
+    description: Delay before a human input notification.
+    prompt: Pushover input delay seconds
+    password: false
+  - name: PUSHOVER_TURN_MIN_SECONDS
+    description: Minimum turn duration for a completion notification.
+    prompt: Pushover turn minimum seconds
+    password: false
+  - name: PUSHOVER_DEFAULT_TITLE
+    description: Default title prefix for Pushover notifications.
+    prompt: Pushover default title
+    password: false

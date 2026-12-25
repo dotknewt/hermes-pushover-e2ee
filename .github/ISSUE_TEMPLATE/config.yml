@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/dotknewt/hermes-pushover-e2ee/security/advisories/new
+    about: Use only after the owner enables and verifies private reporting. If unavailable, never post vulnerability details in a public issue.
